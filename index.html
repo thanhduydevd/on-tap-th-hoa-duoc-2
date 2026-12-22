@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>Ôn tập TH Hoá Dược 2</title>
+<style>
+:root{--green:#0f5132;--green2:#198754;--bg:#f4f7f4;--card:#fff;--ink:#17211a;--muted:#5c6b60;--line:#dbe5dc;--good:#137547;--goodbg:#e6f4ea;--bad:#b42318;--badbg:#fdecea;--amber:#8a5a00;--amberbg:#fff4d6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45}
+header{position:sticky;top:0;z-index:10;background:var(--green);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+header h1{font-size:19px;margin:0 0 2px}
+header .sub{font-size:13px;opacity:.88}
+.progresswrap{height:8px;background:rgba(255,255,255,.28);border-radius:99px;margin-top:10px;overflow:hidden}
+.progressbar{height:100%;background:#ffd166;width:0;transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(20,40,25,.05)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats b{font-size:22px;display:block}
+.stats span{font-size:12.5px;color:var(--muted)}
+h2{font-size:17px;margin:18px 2px 10px}
+h3{font-size:15px;margin:0 0 4px}
+.sectionbtn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px;font:inherit;cursor:pointer}
+.sectionbtn:active{transform:scale(.995)}
+.sectionbtn .meta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.mini{height:6px;background:#e7eee8;border-radius:99px;margin-top:9px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--green2);width:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button.chip,button.nav,button.danger{font:inherit;border-radius:99px;border:1px solid var(--line);background:#fff;padding:9px 14px;cursor:pointer}
+button.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+button.danger{color:var(--bad);border-color:#f0c7c2}
+.badge{display:inline-block;font-size:12px;background:#eaf3ec;color:var(--green);border-radius:99px;padding:3px 9px;margin:0 6px 8px 0;font-weight:600}
+.badge a{color:inherit}
+.qtext{font-size:17.5px;font-weight:650;margin:4px 0 14px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 13px;margin-bottom:9px;cursor:pointer;min-height:52px}
+.opt .letter{flex:0 0 28px;height:28px;border-radius:50%;background:#eef3ee;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}
+.opt.correct .letter{background:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .letter{background:var(--bad);color:#fff}
+.explain{border-radius:13px;padding:13px 14px;margin-top:12px;font-size:15px;display:none}
+.explain.show{display:block}
+.explain.good{background:var(--goodbg)}
+.explain.bad{background:var(--amberbg)}
+.explain b{display:block;margin-bottom:4px}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.navrow button{flex:1;padding:13px;font-weight:650}
+.navrow button:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px;margin-top:10px}
+.grid button{font:inherit;font-size:13px;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.grid button.done-good{background:var(--goodbg);border-color:var(--good)}
+.grid button.done-bad{background:var(--badbg);border-color:var(--bad)}
+.grid button.current{outline:2.5px solid var(--green);font-weight:800}
+details.card summary{cursor:pointer;font-weight:700}
+details.card p,details.card li{font-size:14px;color:#334239}
+.hidden{display:none!important}
+.small{font-size:13px;color:var(--muted)}
+@media (prefers-color-scheme:dark){
+:root{--bg:#101612;--card:#1a221c;--ink:#e8f0e9;--muted:#a7b8ab;--line:#2e3d32;--goodbg:#123524;--badbg:#3d1a16;--amberbg:#3a2f10}
+.opt,button.chip,button.nav,.grid button{background:#1a221c;color:var(--ink)}
+.opt .letter{background:#2a372d}.mini{background:#2a372d}.badge{background:#223528;color:#9fd8b4}
+details.card p,details.card li{color:#c4d2c7}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Ôn tập TH Hoá Dược 2</h1>
+<div class="sub">21 ảnh đề kiểm tra · <span id="headProgress">0/63 câu</span></div>
+<div class="progresswrap"><div class="progressbar" id="headBar"></div></div>
+</header>
+<main>
+<section id="home">
+<div class="card stats">
+<div><b id="stDone">0</b><span>Đã làm</span></div>
+<div><b id="stGood">0</b><span>Đúng</span></div>
+<div><b id="stLeft">63</b><span>Chưa làm</span></div>
+</div>
+<div class="toolbar">
+<button class="chip" id="btnAll">Làm tất cả</button>
+<button class="chip" id="btnTodo">Câu chưa làm</button>
+<button class="chip" id="btnWrong">Câu làm sai</button>
+<button class="danger" id="btnReset">Reset toàn bộ</button>
+</div>
+<p class="small">Đáp án đã chọn được lưu tự động trên trình duyệt của điện thoại này. Tắt trang mở lại vẫn còn tiến độ, miễn là không xóa dữ liệu trình duyệt.</p>
+<div id="sections"></div>
+<details class="card">
+<summary>Phạm vi &amp; đối chiếu nguồn</summary>
+<p>Bộ câu hỏi gồm <b>63 câu trắc nghiệm</b> trích nguyên văn từ 21 ảnh đề kiểm tra TH Hoá Dược 2 (chỉ lấy phần trắc nghiệm, không lấy tự luận, không sửa câu hỏi/đáp án). Câu trùng giữa các đề được gộp thành một câu và ghi rõ các đề xuất hiện.</p>
+<p>Đáp án đã được đối chiếu lại kiến thức chuẩn. Có 3 câu đáp án gạch sẵn trong ảnh khác đáp án đúng về hoá học (tạp khó loại nhất khi điều chế aspirin, vai trò H2SO4 đậm đặc, lọc nóng trong tổng hợp aspirin) — phần giải thích của các câu đó có ghi rõ ⚠️ để bạn học theo đáp án đúng.</p>
+<p>Một số câu trong ảnh bị cắt mất đáp án nên không đưa vào trang này để tránh tự chế đáp án: giới hạn clorid của aspirin (Đề 206 Câu 6, chỉ còn ghi tay), cấu trúc vitamin B6 (Đề 209 Câu 6, thiếu hình C/D), thiocrom (Đề 236 Câu 5, thiếu C/D), ion kim loại nặng là Pb (Đề 223 Câu 6, không có đáp án) và 2 câu bị tờ đề khác che trong một ảnh.</p>
+</details>
+</section>
+
+<section id="quiz" class="hidden">
+<button class="chip" id="btnBack">← Danh sách phần</button>
+<h2 id="quizTitle"></h2>
+<div class="card">
+<div><span class="badge" id="qPos"></span><span class="badge" id="qPage"></span></div>
+<div class="qtext" id="qText"></div>
+<div id="opts"></div>
+<div class="explain" id="explain"></div>
+<div class="navrow">
+<button class="nav" id="btnPrev">← Câu trước</button>
+<button class="nav" id="btnNext">Câu sau →</button>
+</div>
+</div>
+<div class="card">
+<h3>Nhảy tới câu</h3>
+<div class="small">Xanh: đúng · Đỏ: sai · Viền đậm: câu đang làm</div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+</main>
+<script>
+const QUESTIONS = [{"id": "Q001", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Phương pháp tinh chế sử dụng trong bài điều chế muối dược dụng", "options": ["Cô quay chân không.", "Đun cách thủy.", "Đun cách khí", "Cô cạn."], "answer_index": 3, "explanation": "Bài điều chế muối dược dụng tinh chế bằng cô cạn dịch lọc đã trung tính hóa để thu tinh thể NaCl.", "source": "Đề 220 Câu 1"}, {"id": "Q002", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Trong bài điều chế muối dược dụng,ở giai đoạn trung tính hóa dịch lọc,sau khi cho dd HCl 10%,thử dịch lọc với xanh bromothymol cho màu vàng thì nên", "options": ["Dừng lại.", "Thử dịch lọc với methyl da cam", "Thêm tiếp HCl 10%.", "Thêm tiếp Na2CO3 10%."], "answer_index": 1, "explanation": "Xanh bromothymol cho màu vàng nghĩa là dịch đã acid; thử tiếp bằng methyl da cam để kiểm tra mức acid, tránh cho thừa HCl.", "source": "Đề 206 Câu 3"}, {"id": "Q003", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Trong bài điều chế muối dược dụng,ở giai đoạn trung tính hóa bằng HCl 10% nếu pH dung dịch muối không đạt như yêu cầu có thể làm cho chế phẩm NaCl dược dụng không đạt tiêu chuẩn thử tinh khiết giới hạn", "options": ["Iodid", "Acid – kiềm.", "Ion kim loại kiềm thổ.", "Tạp không tan."], "answer_index": 1, "explanation": "Trung tính hóa không đạt làm pH chế phẩm lệch, không đạt thử giới hạn acid–kiềm.", "source": "Đề 258 Câu 38 · Đề 271 Câu 1 · Đề 251 Câu 5 · Đề 264 Câu 2"}, {"id": "Q004", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Trong bài điều chế muối dược dụng,ở bước trung tính hóa dịch lọc chỉ thị màu nên được thử trước là", "options": ["Thuốc thử nào cũng được.", "Methyl da cam.", "Thử cùng lúc 2 thuốc thử", "Xanh bromothymol."], "answer_index": 3, "explanation": "Thử xanh bromothymol trước (khoảng đổi màu 6–7,6, gần trung tính), sau đó mới kiểm tra bằng methyl da cam.", "source": "Đề 258 Câu 39 · Đề 264 Câu 6"}, {"id": "Q005", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Trong bài điều chế muối dược dụng,ở bước cô cạn phải vừa cô vừa khuấy liên tục để", "options": ["Muối kết tinh bám chặt vào đáy nồi.", "Làm chậm quá trình cô cạn.", "Quá trình cô cạn diễn ra nhanh chóng và muối không bị vón cục.", "Muối vón lại"], "answer_index": 2, "explanation": "Vừa cô vừa khuấy giúp bay hơi nhanh, muối kết tinh đều, không vón cục và không bám chặt đáy nồi.", "source": "Đề 258 Câu 40 · Đề 251 Câu 1 · Đề 264 Câu 1"}, {"id": "Q006", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Trong bài điều chế muối dược dụng,sau giai đoạn loại các ion kim loại kiềm thổ,dung dịch A có tính", "options": ["Trung tính.", "Kiềm.", "Không xác định được", "Acid."], "answer_index": 1, "explanation": "Sau khi loại ion kiềm thổ bằng Na2CO3 dư, dung dịch A còn tính kiềm nên phải trung tính hóa bằng HCl 10%.", "source": "Đề 258 Câu 42 · Đề 271 Câu 5 · Đề 264 Câu 4"}, {"id": "Q007", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Trong bài điều chế muối dược dụng,việc lọc và rửa muối trên phễu Buchner ở giai đoạn cuối nhằm loại tạp", "options": ["Không tan trong nước", "Kim loại nặng.", "Tan trong nước như I-,Br-,SO42-,K+,....", "Kim loại kiềm thổ."], "answer_index": 2, "explanation": "Lọc và rửa trên phễu Buchner ở giai đoạn cuối loại các tạp tan trong nước như I-, Br-, SO42-, K+ còn trong nước mẹ.", "source": "Đề 261 Câu 3"}, {"id": "Q008", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Trong bài điều chế muối dược dụng,việc dùng dung dịch Na2CO3 10% ở giai đoạn 2 để loại tạp", "options": ["Ion kim loại kiềm thổ.", "Kim loại nặng.", "Tan trong nước", "Cơ học."], "answer_index": 0, "explanation": "Na2CO3 10% kết tủa ion kim loại kiềm thổ (Ca2+, Mg2+...) dưới dạng carbonat để loại bỏ.", "source": "Đề 271 Câu 2 · Đề 251 Câu 2 · Đề 264 Câu 5"}, {"id": "Q009", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Trong bài điều chế muối dược dụng,dùng nước cất lạnh ở bước lọc và rửa muối trên phễu Buchner ở giai đoạn cuối nhằm mục đích", "options": ["Hạn chế sự hòa tan NaCl trong dịch rửa.", "Muối không bị vón cục", "Giải phóng các tạp kim loại kiềm thổ.", "Làm muối dễ tan ra."], "answer_index": 0, "explanation": "Nước cất lạnh hạn chế NaCl hòa tan vào dịch rửa, giảm hao hụt sản phẩm.", "source": "Đề 240 Câu 1 · Đề 259 Câu 2"}, {"id": "Q010", "section": "Điều chế NaCl", "subsection": "Điều chế NaCl", "question": "Trong bài điều chế muối dược dụng,giai đoạn lọc dung dịch muối qua bông để loại tạp", "options": ["Ion kim loại kiềm thổ", "Kim loại nặng.", "Tan trong nước.", "Không tan trong nước/ tạp cơ học."], "answer_index": 3, "explanation": "Lọc qua bông loại tạp không tan trong nước/tạp cơ học.", "source": "Đề 256 Câu 3"}, {"id": "Q011", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Chỉ thị màu được sử dụng trong định lượng NaCl?", "options": ["K2Cr2O7:màu vàng.", "K2Cr2O7:màu cam.", "K2CrO4:màu vàng", "K2CrO4:màu cam."], "answer_index": 2, "explanation": "Định lượng NaCl bằng AgNO3 theo phương pháp Mohr dùng chỉ thị K2CrO4 màu vàng; khi Cl- hết, Ag2CrO4 màu vàng cam xuất hiện.", "source": "Đề 255 Câu 1 · Đề 263 Câu 1"}, {"id": "Q012", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Trong thử giới hạn iodid của NaCl,sau 5 phút quan sát khối muối ẩm xuất hiện màu xanh.Kết luận trong trường hợp này?", "options": ["Không đạt giới hạn iodid.", "Chưa thể kết luận được,cần làm thêm thí nghiệm.", "Đạt giới hạn iodid", "Chế phẩm đạt tiêu chuẩn."], "answer_index": 0, "explanation": "Iodid bị oxy hóa thành I2, I2 với hồ tinh bột cho màu xanh. Xuất hiện màu xanh nghĩa là iodid vượt giới hạn, không đạt.", "source": "Đề 255 Câu 2 · Đề 261 Câu 6"}, {"id": "Q013", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Trong thử giới hạn acid-base của NaCl,nếu muối lẫn tạp kiềm thì dùng dung dịch chuẩn độ là:", "options": ["AgNO3 0,1N", "Trilon.", "HCl 0,01N.", "NaOH 0,01N."], "answer_index": 2, "explanation": "Muối lẫn tạp kiềm thì chuẩn độ bằng acid chuẩn HCl 0,01N. Ngược lại lẫn tạp acid mới dùng NaOH 0,01N.", "source": "Đề 255 Câu 3 · Đề 263 Câu 3"}, {"id": "Q014", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Trong định lượng NaCl,khi đến điểm tương đương,dung dịch sẽ chuyển từ:", "options": ["Màu tím sang màu xanh.", "Vàng sang vàng cam.", "Không màu sang màu hồng nhạt bền.", "Tủa trắng sang trong suốt"], "answer_index": 1, "explanation": "Chỉ thị K2CrO4 màu vàng, tới điểm tương đương tạo Ag2CrO4 nên dung dịch chuyển vàng sang vàng cam.", "source": "Đề 255 Câu 5 · Đề 261 Câu 4 · Đề ? Câu 1"}, {"id": "Q015", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Trilon B còn được biết với tên viết tắt là:", "options": ["Black T eriocrom.", "DMSO.", "EDTA", "Ethanoldiamin."], "answer_index": 2, "explanation": "Trilon B là EDTA (muối dinatri của acid ethylendiamin tetraacetic), dùng chuẩn độ tạo phức với ion kim loại.", "source": "Đề 255 Câu 6 · Đề 248 Câu 6"}, {"id": "Q016", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Ion kim loại kiềm thổ", "options": ["Be2+,Mg2+,Ca2+,Ba2+,Fe2+.", "Be2+,Mg2+,Ca2+,Ba2+,Sr2+.", "Be2+,Mg2+,Ca2+,Ba2+,Cu2+.", "Be2+,Mg2+,Ca2+,Ba2+,K2+"], "answer_index": 1, "explanation": "Kim loại kiềm thổ là nhóm IIA: Be, Mg, Ca, Sr, Ba (và Ra). Fe, Cu là kim loại chuyển tiếp, K là kim loại kiềm.", "source": "Đề ? Câu 6 · Đề 265 Câu 6"}, {"id": "Q017", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Trong thử giới hạn iodid ở bài kiểm định NaCl,có thể xảy ra phản ứng:", "options": ["Tạo phức", "Trung hòa.", "Oxy hóa khử.", "Tạo tủa."], "answer_index": 2, "explanation": "Iodid bị chất oxy hóa (nitrit trong môi trường acid) oxy hóa thành I2, là phản ứng oxy hóa–khử.", "source": "Đề 261 Câu 1 · Đề 240 Câu 4 · Đề 259 Câu 4 · Đề 256 Câu 6"}, {"id": "Q018", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Định tính ion Cl- bằng cách tạo tủa trắng bạc clorid,sau đó tủa tan trong dd NH3 do tạo thành?", "options": ["NH4NO3", "NH4Cl.", "[Ag(NH3)2]Cl.", "NaNO3."], "answer_index": 2, "explanation": "AgCl tan trong NH3 do tạo phức [Ag(NH3)2]Cl.", "source": "Đề 261 Câu 2 · Đề 252 Câu 2"}, {"id": "Q019", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Dung dịch NaCl đẳng trương được sử dụng trong ngành Dược có nồng độ", "options": ["0,09%.", "0,9%.", "0,009%.", "9%"], "answer_index": 1, "explanation": "Dung dịch NaCl đẳng trương dùng trong dược là 0,9%.", "source": "Đề 261 Câu 5 · Đề 259 Câu 5 · Đề 248 Câu 2"}, {"id": "Q020", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Khoảng pH đổi màu của methyl da cam", "options": ["6 – 7,6.", "3,1 – 4,4.", "4 – 5,3.", "2 – 3,4"], "answer_index": 1, "explanation": "Methyl da cam đổi màu ở pH 3,1–4,4 (đỏ sang vàng).", "source": "Đề 252 Câu 1 · Đề ? Câu 6"}, {"id": "Q021", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Dung dịch chỉ thị màu đen eriocrom T khi gặp ion kim loại kiềm thổ sẽ tạo thành màu (điều kiện thí nghiệm như trong bài kiểm tinh khiết tạp Mg và kim loại kiềm thổ):", "options": ["Xanh", "Không màu.", "Tím.", "Vàng."], "answer_index": 2, "explanation": "Đen eriocrom T tạo phức màu tím với ion kim loại kiềm thổ; khi hết ion này, chỉ thị tự do có màu xanh.", "source": "Đề 252 Câu 3 · Đề ? Câu 5"}, {"id": "Q022", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Phương pháp chuẩn độ sử dụng trilon B trong thử giới hạn Mg và kim loại kiềm thổ của NaCl?", "options": ["Oxy hóa khử.", "Tạo tủa.", "Tạo phức", "Trung hòa."], "answer_index": 2, "explanation": "Trilon B (EDTA) chuẩn độ tạo phức chelat với Mg2+ và các ion kiềm thổ.", "source": "Đề 252 Câu 4 · Đề 263 Câu 5"}, {"id": "Q023", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Phản ứng có thể diễn ra trong thử giới hạn iodid ở bài kiểm định NaCl (không cân bằng phương trình hóa học):", "options": ["NO2- + I- + H+ → NO + I2 + H2O.", "NO3- + I2 + H+ → NO + I- + H2O", "NO2- + I2 + H+ → NO + I- + H2O.", "NO3- + I- + H+ → NO + I2 + H2O."], "answer_index": 0, "explanation": "NO2- + I- + H+ → NO + I2 + H2O (chưa cân bằng). I2 tạo màu xanh với hồ tinh bột.", "source": "Đề 252 Câu 5 · Đề 263 Câu 4"}, {"id": "Q024", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Thử giới hạn acid-base trong bài kiểm định NaCl,cách loại CO2 trong nước cất:", "options": ["Đun sôi để nguội.", "Làm lạnh nước cất", "Không thể loại CO2 bằng các cách thông thường.", "Lọc qua giấy lọc xếp nếp."], "answer_index": 0, "explanation": "Đun sôi nước cất để đuổi CO2 hòa tan, để nguội rồi dùng; CO2 làm sai lệch thử acid–kiềm.", "source": "Đề 240 Câu 3 · Đề 259 Câu 3"}, {"id": "Q025", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Chất không tan trong nước nhưng nếu thêm NH3 vào sẽ tạo thành dung dịch trong suốt?", "options": ["AgBr.", "AgI.", "AgCl", "AgF."], "answer_index": 2, "explanation": "AgCl không tan trong nước nhưng tan trong NH3 do tạo phức [Ag(NH3)2]+, cho dung dịch trong suốt.", "source": "Đề 240 Câu 5"}, {"id": "Q026", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Phương pháp định lượng NaCl trong bài thực tập?", "options": ["Tạo phức.", "Tạo tủa", "Oxy hóa khử.", "Trung hòa."], "answer_index": 1, "explanation": "Định lượng NaCl bằng AgNO3 là chuẩn độ tạo tủa (phương pháp Mohr).", "source": "Đề 240 Câu 6 · Đề ? Câu 3"}, {"id": "Q027", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Độ tan của NaCl?", "options": ["Tan nhiều trong cồn.", "Tan nhiều trong cồn và nước.", "Tan nhiều trong nước.", "Kém tan trong nước"], "answer_index": 2, "explanation": "NaCl tan nhiều trong nước, kém tan trong cồn.", "source": "Đề ? Câu 2"}, {"id": "Q028", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Khoảng pH đổi màu của xanh bromothymol", "options": ["5,7 – 6.", "6 – 7,6.", "6 – 8", "7 – 7,6."], "answer_index": 1, "explanation": "Xanh bromothymol đổi màu ở pH 6–7,6 (vàng sang xanh).", "source": "Đề 248 Câu 1"}, {"id": "Q029", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Định tính ion Cl- bằng cách cho phản ứng với:", "options": ["NH3.", "AgNO3.", "CuSO4.", "BaCl2."], "answer_index": 1, "explanation": "Ion Cl- định tính bằng AgNO3, tạo tủa trắng AgCl.", "source": "Đề 248 Câu 3 · Đề 263 Câu 6 · Đề 256 Câu 1"}, {"id": "Q030", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Định tính ion Na+ bằng phương pháp đốt trên ngọn lửa không màu cho kết quả ngọn lửa màu:", "options": ["Xanh.", "Đỏ", "Tím.", "Vàng."], "answer_index": 3, "explanation": "Ion Na+ đốt trên ngọn lửa không màu cho ngọn lửa màu vàng.", "source": "Đề 248 Câu 4 · Đề 256 Câu 5"}, {"id": "Q031", "section": "Kiểm định NaCl", "subsection": "Kiểm định NaCl", "question": "Vai trò của HNO3 trong thí nghiệm định tính ion Cl- của NaCl?", "options": ["Hòa tan một số kết tủa khác AgCl", "Oxy hóa Cl- thành Cl2.", "Trung hòa NaCl.", "Hòa tan AgCl."], "answer_index": 0, "explanation": "HNO3 hòa tan các kết tủa bạc khác (như Ag2CO3, Ag3PO4) nhưng không hòa tan AgCl, tránh dương tính giả.", "source": "Đề 256 Câu 4"}, {"id": "Q032", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Dùng FeCl3 kiểm tra nước rửa tủa tinh thể aspirin ở lần lọc cuối để kiểm tra sự có mặt của", "options": ["Acid acetic.", "H2SO4 dư.", "Aspirin.", "Acid salicylic"], "answer_index": 3, "explanation": "FeCl3 tạo phức màu tím với nhóm -OH phenol tự do của acid salicylic. Còn màu tím là còn acid salicylic chưa rửa hết.", "source": "Đề 255 Câu 4 · Đề 263 Câu 2"}, {"id": "Q033", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Trong tổng hợp aspirin,nếu dụng cụ erlen chứa nguyên liệu tổng hợp có nước,chưa được sấy khô thì", "options": ["Anhydric acetic bị thủy phân.", "Tạo sản phẩm phụ", "Aspirin bị thủy phân.", "H2SO4 đậm đặc bị pha loãng."], "answer_index": 0, "explanation": "Nước thủy phân anhydrid acetic thành acid acetic, làm giảm hiệu suất acetyl hóa.", "source": "Đề 265 Câu 1"}, {"id": "Q034", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Phương pháp tinh chế aspirin", "options": ["Sắc ký cột.", "Thăng hoa.", "Chiết tách lỏng-lỏng", "Kết tinh lại."], "answer_index": 3, "explanation": "Aspirin thô được tinh chế bằng kết tinh lại trong hỗn hợp cồn–nước.", "source": "Đề 265 Câu 2 · Đề 251 Câu 3"}, {"id": "Q035", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Xúc tác cho phản ứng acetyl hóa acid salicylic để tạo aspiri", "options": ["Pyridin.", "H2SO4 đậm đặc", "HCl đậm đặc.", "ZnCl2."], "answer_index": 1, "explanation": "Xúc tác trong bài là H2SO4 đậm đặc (vài giọt).", "source": "Đề 265 Câu 3 · Đề 258 Câu 37 · Đề 271 Câu 3 · Đề 251 Câu 4"}, {"id": "Q036", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Tính khối lượng Aspirin tạo thành nếu hiệu suất phản ứng là 70%.Biết M aspirin = 180,M acid salicylic = 138,m acid salicylic = 3g,anhydride acetic dư.", "options": ["3,913g", "2,28g.", "3,26g.", "2,739g."], "answer_index": 3, "explanation": "m aspirin lý thuyết = 3 × 180/138 = 3,913 g; hiệu suất 70% nên thu 3,913 × 0,70 = 2,739 g.", "source": "Đề 265 Câu 4"}, {"id": "Q037", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Nhiệt độ tối ưu nhất trong điều chế aspirin đi từ phản ứng acetyl hóa acid salicylic", "options": ["80.", "60.", "50", "70."], "answer_index": 3, "explanation": "Nhiệt độ tối ưu trong bài thực tập là khoảng 70°C.", "source": "Đề 265 Câu 5 · Đề 258 Câu 41 · Đề 271 Câu 4 · Đề 251 Câu 6"}, {"id": "Q038", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Tính khối lượng Aspirin tạo thành nếu hiệu suất phản ứng là 80%.Biết M aspirin = 180,M acid salicylic = 138,m acid salicylic = 2,5g,anhydride acetic dư.", "options": ["2,608g.", "3,26g.", "2,28g", "1,63g."], "answer_index": 0, "explanation": "m aspirin lý thuyết = 2,5 × 180/138 = 3,26 g; hiệu suất 80% nên thu 3,26 × 0,80 = 2,608 g.", "source": "Đề 252 Câu 6 · Đề 240 Câu 2 · Đề ? Câu 4 · Đề 248 Câu 5"}, {"id": "Q039", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Tạp chất khó loại bỏ nhất trong quá trình điều chế aspirin", "options": ["Acid sulfuric.", "Acid salicylic", "Acid acetic.", "Anhydrid acetic."], "answer_index": 1, "explanation": "⚠️ Đáp án gạch sẵn trong ảnh là anhydrid acetic, nhưng đáp án đúng về hoá học là acid salicylic: nó khó tan trong nước lạnh giống aspirin nên khó tách, còn anhydrid acetic dễ bị thủy phân và rửa trôi.", "source": "Đề 259 Câu 1"}, {"id": "Q040", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Phương pháp điều chế aspirin từ acid salicylic", "options": ["Diacetyl hóa rồi thủy phân một phần", "Amid hóa với anhydrid acetic.", "Acetyl hóa với acid acetic.", "Acetyl hóa với anhydrid acetic."], "answer_index": 3, "explanation": "Aspirin được điều chế bằng acetyl hóa acid salicylic với anhydrid acetic.", "source": "Đề 259 Câu 6"}, {"id": "Q041", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Vai trò của acid H2SO4 đậm đặc trong tổng hợp aspirin", "options": ["Xúc tác.", "Hút nước", "Xúc tác và hút nước.", "Vai trò khác."], "answer_index": 2, "explanation": "⚠️ Đáp án gạch sẵn trong ảnh là 'Vai trò khác', nhưng đáp án đúng là H2SO4 đậm đặc vừa xúc tác acetyl hóa vừa hút nước, kéo cân bằng về phía tạo aspirin.", "source": "Đề 264 Câu 3"}, {"id": "Q042", "section": "Tổng hợp aspirin", "subsection": "Tổng hợp aspirin", "question": "Giai đoạn lọc nóng trong tổng hợp aspirin ở giai đoạn 4 dùng để loại tạp", "options": ["Acid salicylic tự do.", "Tạp không tan trong hỗn hợp dung môi cồn nước.", "Tạp tan trong hỗn hợp dung môi cồn nước", "Acid acetic."], "answer_index": 1, "explanation": "⚠️ Đáp án gạch sẵn trong ảnh là tạp tan, nhưng lọc nóng dùng để loại tạp không tan trong hỗn hợp cồn–nước nóng, trong khi aspirin tan và đi qua giấy lọc.", "source": "Đề 256 Câu 2"}, {"id": "Q043", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định Aspirin,thuốc thử phát hiện tạp chất trong “Giới hạn clorid” là", "options": ["BaCl2/HNO3.", "AgNO3/HNO3.", "BaCl2/HCl.", "AgNO3/HCl"], "answer_index": 1, "explanation": "Clorid được phát hiện bằng AgNO3 trong môi trường HNO3, tạo tủa trắng AgCl; HNO3 hòa tan các tủa bạc khác.", "source": "Đề 220 Câu 3 · Đề 207 Câu 1"}, {"id": "Q044", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định Aspirin,thuốc thử phát hiện tạp chất trong “Giới hạn sulfat” là", "options": ["BaCl2/HNO3", "AgNO3/HCl.", "BaCl2/HCl.", "AgNO3/HNO3."], "answer_index": 2, "explanation": "Sulfat được phát hiện bằng BaCl2 trong môi trường HCl, tạo tủa trắng BaSO4 không tan trong acid.", "source": "Đề 220 Câu 4"}, {"id": "Q045", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định Aspirin,phần thử tinh khiết cần phải kiểm “Giới hạn acid salicylic tự do” vì acid salicylic", "options": ["Là tạp chất trong quá trình điều chế và bảo quản aspirin", "Có độc tính cao gây nguy hiểm cho người sử dụng.", "Là tạp chất thông thường,dễ lẫn vào sản phẩm aspirin.", "Là tạp chất trong quá trình điều chế aspirin."], "answer_index": 1, "explanation": "Đáp án đề hướng tới: acid salicylic có độc tính cao, gây kích ứng/nguy hiểm hơn aspirin. Lưu ý acid salicylic cũng là tạp chất từ quá trình điều chế và thủy phân khi bảo quản, nhưng trong các đề đã gửi đáp án được gạch là ý độc tính cao.", "source": "Đề 220 Câu 5 · Đề 207 Câu 2"}, {"id": "Q046", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định Aspirin,phương pháp so sánh hai ống thử và chuẩn trong “Giới hạn sulfat” là", "options": ["So độ đục,trên nền trắng,nhìn từ trên xuống.", "So màu,trên nền trắng,nhìn ngang", "So độ đục,trên nền đen,nhìn từ trên xuống.", "So màu,trên nền đen,nhìn ngang."], "answer_index": 2, "explanation": "Giới hạn sulfat so độ đục của tủa BaSO4: đặt hai ống trên nền đen, nhìn từ trên xuống, ống thử không được đục hơn ống chuẩn.", "source": "Đề 220 Câu 6"}, {"id": "Q047", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định Aspirin,phần thử tinh khiết có đoạn sau:“Pha dung dịch Cho vào beaker 2,0 g chế phẩm và khoảng 40 ml nước cất,đun sôi trong 5 phút.Để nguội,lọc vào bình định mức và dùng nước cất để tráng giấy lọc đến khi vừa đủ 50 ml (dung dịch để làm các kiểm định dưới đây).” Bước “lọc” để loại bỏ", "options": ["Aspirin và acid salicylic.", "Aspirin.", "Acid salicylic.", "Clorid và sulfat"], "answer_index": 0, "explanation": "Aspirin và acid salicylic khó tan trong nước lạnh nên bị giữ lại trên giấy lọc; dịch lọc chứa clorid, sulfat tan trong nước để kiểm giới hạn.", "source": "Đề 206 Câu 1"}, {"id": "Q048", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định Aspirin,phần thử tinh khiết “Giới hạn acid salicylic tự do”:tiêu chuẩn của ống thử", "options": ["Phải trong suốt và không màu.", "Trong hơn hoặc đục bằng ống chuẩn.", "Không được đậm màu hơn ống chuẩn.", "Phải nhạt màu hơn ống chuẩn"], "answer_index": 2, "explanation": "So màu phức FeCl3–acid salicylic: màu ống thử không được đậm hơn màu ống chuẩn.", "source": "Đề 206 Câu 4"}, {"id": "Q049", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định Aspirin,phần thử tinh khiết có đoạn sau:“Pha dung dịch Cho vào beaker 2,0 g chế phẩm và khoảng 40 ml nước cất,đun sôi trong 5 phút.Để nguội,lọc vào bình định mức và dùng nước cất để tráng giấy lọc đến khi vừa đủ 50 ml (dung dịch để làm các kiểm định dưới đây).” Dung dịch A sau khi pha xong chứa chất gì và được sử dụng để kiểm giới hạn tạp chất nào?", "options": ["Aspirin và acid salicylic – kiểm giới hạn acid salicylic tự do.", "Tạp acid salicylic – kiểm giới hạn acid salicylic tự do", "Clorid và sulfat – kiểm giới hạn clorid và sulfat.", "Các chất tan trong nước – kiểm giới hạn clorid và sulfat."], "answer_index": 2, "explanation": "Dịch lọc sau khi loại aspirin/acid salicylic chứa clorid và sulfat tan trong nước, dùng kiểm giới hạn clorid và sulfat.", "source": "Đề 207 Câu 3"}, {"id": "Q050", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định Aspirin,phần định lượng phải giữ lạnh 8-10°C trong suốt quá trình định lượng để", "options": ["Tránh aspirin bị thủy phân,gây ra sai số thiếu", "NaOH chỉ phản ứng với nhóm ester,không phản ứng với nhóm acid.", "NaOH chỉ phản ứng với nhóm acid,không phản ứng với nhóm ester.", "NaOH phản ứng hoàn toàn với nhóm acid và nhóm ester."], "answer_index": 2, "explanation": "Giữ lạnh 8–10°C để NaOH chỉ trung hòa nhóm acid, hạn chế thủy phân nhóm ester gây sai số.", "source": "Đề 207 Câu 4"}, {"id": "Q051", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định Aspirin,phương pháp so sánh hai ống thử và chuẩn trong “Giới hạn acid salicylic tự do” là", "options": ["So màu,trên nền trắng,nhìn từ trên xuống.", "So độ đục,trên nền đen,nhìn từ trên xuống.", "So độ đục,trên nền đen,nhìn ngang", "So màu,trên nền trắng,nhìn ngang."], "answer_index": 3, "explanation": "Giới hạn acid salicylic tự do so màu phức tím: đặt trên nền trắng, nhìn ngang.", "source": "Đề 207 Câu 6"}, {"id": "Q052", "section": "Kiểm định aspirin", "subsection": "Kiểm định aspirin", "question": "Trong bài kiểm định aspirin tại sao không kiểm tạp acid acetic:", "options": ["Khó tan hơn acid salicylic,acid acetic tan tốt trong nước,dễ bay hơi", "Độc nhiều nhưng tan tốt và dễ bay hơi hơn.", "Độc ít,nếu đạt giới hạn tạp acid salicylic thì cũng đạt giới hạn tạp acid acetic.", "Ít độc,khó tan nhưng bay hơi tốt."], "answer_index": 2, "explanation": "Acid acetic độc ít, dễ tan và dễ bay hơi; đạt giới hạn acid salicylic thì acid acetic cũng trong giới hạn nên không kiểm riêng.", "source": "Đề 236 Câu 1"}, {"id": "Q053", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Chọn công thức hóa học của kali ferricyanid?", "options": ["K6[Fe(CN)3].", "K3[Fe(CN)6].", "K4[Fe(CN)6].", "K2[Fe(CN)4]"], "answer_index": 1, "explanation": "Kali ferricyanid là K3[Fe(CN)6]. K4[Fe(CN)6] là kali ferrocyanid.", "source": "Đề 220 Câu 2 · Đề 206 Câu 2"}, {"id": "Q054", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Vitamin B1 là 1 base yếu có thể tạo muối với những chất nào?", "options": ["H2SO4.", "HNO3", "HCl.", "Cả 3 đáp án đều đúng."], "answer_index": 3, "explanation": "Vitamin B1 là base yếu, tạo muối được với cả H2SO4, HNO3 và HCl.", "source": "Đề 206 Câu 5"}, {"id": "Q055", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Tên gọi khác của vitamin B1?", "options": ["Thioacetamid", "Thiamin.", "Thiocrom.", "Thyroxin."], "answer_index": 1, "explanation": "Vitamin B1 có tên gọi khác là thiamin. Thiocrom là sản phẩm oxy hóa của thiamin.", "source": "Đề 207 Câu 5"}, {"id": "Q056", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Tên gọi khác của một dạng vitamin B6?", "options": ["Pyridin.", "Pyridoxin", "Pyrimidin.", "Python."], "answer_index": 1, "explanation": "Một dạng vitamin B6 là pyridoxin (ngoài ra còn pyridoxal, pyridoxamin).", "source": "Đề 223 Câu 1"}, {"id": "Q057", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Phương pháp định lượng vitamin B6 dạng muối hydroclorid đã học trong bài?", "options": ["Oxy hóa khử", "Kết tủa.", "Chuẩn độ môi trường khan.", "Chuẩn độ acid – base môi trường nước."], "answer_index": 2, "explanation": "Vitamin B6 hydroclorid được định lượng bằng chuẩn độ môi trường khan.", "source": "Đề 223 Câu 2 · Đề 209 Câu 3 · Đề 236 Câu 3"}, {"id": "Q058", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Trong thử giới hạn kim loại nặng bằng cách so sánh dịch trong ống thử và ống đối chiếu.Sau khi pha xong và đợi 5 phút,một sinh viên nhận thấy chiều cao của dịch trong 2 ống nghiệm không như nhau.Bước làm tiếp theo sinh viên nên làm?", "options": ["Kiểm tra xem có lắc ống nghiệm chưa.Nếu chưa lắc ống nghiệm thì thực hiện lắc ống nghiệm.", "Kiểm tra xem đã chọn ống nghiệm giống nhau chưa.Nếu chưa giống nhau thì nên thực hiện lại.", "Việc chênh lệch thể tích ảnh hưởng không nhiều đến kết quả nên sinh viên tiếp tục thực hiện so sánh trên nền đen.", "Kiểm tra xem có quên cho thêm thành phần nào không.Nếu chưa cho đủ thành phần thì cho thêm vào."], "answer_index": 1, "explanation": "Chiều cao dịch khác nhau do ống nghiệm không giống nhau; phải chọn ống giống nhau và làm lại để so độ đục công bằng.", "source": "Đề 223 Câu 3 · Đề 236 Câu 2"}, {"id": "Q059", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Trong thử giới hạn kim loại nặng của vitamin B6,cách so sánh ống thử và ống chuẩn?", "options": ["So sánh màu,soi trên nền trắng.", "So sánh màu,soi trên nền đen.", "So sánh độ đậm nhạt của màu sắc,soi trên nền đen", "So sánh độ đục,soi trên nền đen."], "answer_index": 3, "explanation": "Giới hạn kim loại nặng so độ đục của dịch, soi trên nền đen.", "source": "Đề 223 Câu 4 · Đề 236 Câu 4"}, {"id": "Q060", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Nhóm chức tham gia phản ứng với FeCl3 của vitamin B6?", "options": ["-OH gắn trên nhân thơm.", "Nhân pyridin", "– CH2OH.", "Gốc muối acid."], "answer_index": 0, "explanation": "Nhóm -OH phenol gắn trên nhân pyridin của vitamin B6 phản ứng với FeCl3 tạo phức màu.", "source": "Đề 223 Câu 5 · Đề 209 Câu 1"}, {"id": "Q061", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Vitamin B6 là 1 base yếu có thể tạo muối với:", "options": ["NaOH.", "HCl.", "NaCl", "NH3."], "answer_index": 1, "explanation": "Vitamin B6 là base yếu, tạo muối với acid như HCl (dạng hydroclorid).", "source": "Đề 209 Câu 2"}, {"id": "Q062", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Trong định lượng vitamin B6 dạng muối hydroclorid đã được học,dung dịch chuẩn độ là:", "options": ["HClO4", "NaOH.", "Trilon.", "HCl."], "answer_index": 0, "explanation": "Chuẩn độ môi trường khan vitamin B6 hydroclorid dùng dung dịch chuẩn HClO4.", "source": "Đề 209 Câu 4"}, {"id": "Q063", "section": "Vitamin B1/B6", "subsection": "Vitamin B1/B6", "question": "Sản phẩm tạo thành khi vitamin B6 phản ứng với dung dịch FeCl3?", "options": ["Phức màu tím bền trong acid acetic", "Phức màu xanh lục sau đó chuyển sang xanh lam.", "Tủa trắng tan trong dung dịch amoniac.", "Phức màu đỏ không bền trong acid sulfuric."], "answer_index": 3, "explanation": "Vitamin B6 với FeCl3 tạo phức màu đỏ của sắt phenolat; màu này không bền trong acid sulfuric.", "source": "Đề 209 Câu 5"}];
+const KEY = 'th-hoa-duoc-2-quiz-v1';
+let answers = {};
+try { answers = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { answers = {}; }
+let currentList = [];
+let currentIdx = 0;
+let currentTitle = '';
+const $ = id => document.getElementById(id);
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(answers)); }catch(e){} }
+function isCorrect(q){ return answers[q.id] === q.answer_index; }
+function stats(list){
+  const done = list.filter(q => q.id in answers).length;
+  const good = list.filter(isCorrect).length;
+  return {done, good, total:list.length};
+}
+function groups(){
+  const map = new Map();
+  for(const q of QUESTIONS){
+    const k = q.section + '||' + q.subsection;
+    if(!map.has(k)) map.set(k, {section:q.section, subsection:q.subsection, items:[]});
+    map.get(k).items.push(q);
+  }
+  return [...map.values()];
+}
+function renderHome(){
+  const s = stats(QUESTIONS);
+  $('stDone').textContent = s.done;
+  $('stGood').textContent = s.good;
+  $('stLeft').textContent = s.total - s.done;
+  $('headProgress').textContent = s.done + '/' + s.total + ' câu · đúng ' + s.good;
+  $('headBar').style.width = (s.total ? s.done/s.total*100 : 0) + '%';
+  const wrap = $('sections'); wrap.innerHTML = '';
+  let lastSection = '';
+  for(const g of groups()){
+    if(g.section !== lastSection){
+      const h = document.createElement('h2'); h.textContent = g.section; wrap.appendChild(h);
+      lastSection = g.section;
+    }
+    const gs = stats(g.items);
+    const pages = [];
+    const b = document.createElement('button');
+    b.className = 'sectionbtn';
+    b.innerHTML = '<h3></h3><div class="meta"><span>Trang ' + Math.min(...pages) + '–' + Math.max(...pages) + '</span><span>' + gs.done + '/' + gs.total + ' câu · đúng ' + gs.good + '</span></div><div class="mini"><i style="width:' + (gs.total?gs.done/gs.total*100:0) + '%"></i></div>';
+    b.querySelector('h3').textContent = g.subsection;
+    b.onclick = () => startQuiz(g.items, g.subsection);
+    wrap.appendChild(b);
+  }
+}
+function startQuiz(list, title){
+  if(!list.length){ alert('Chưa có câu nào trong mục này.'); return; }
+  currentList = list; currentTitle = title;
+  const firstTodo = list.findIndex(q => !(q.id in answers));
+  currentIdx = firstTodo >= 0 ? firstTodo : 0;
+  $('home').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  $('quizTitle').textContent = title;
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+function renderQuestion(){
+  const q = currentList[currentIdx];
+  $('qPos').textContent = 'Câu ' + (currentIdx+1) + '/' + currentList.length + ' · ' + q.id;
+  $('qPage').textContent = q.source;
+  $('qText').textContent = q.question;
+  const opts = $('opts'); opts.innerHTML = '';
+  q.options.forEach((text, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    if(q.id in answers){
+      if(i === q.answer_index) b.classList.add('correct');
+      else if(i === answers[q.id]) b.classList.add('wrong');
+    }
+    b.innerHTML = '<span class="letter">' + 'ABCD'[i] + '</span><span></span>';
+    b.querySelector('span:last-child').textContent = text;
+    b.onclick = () => { answers[q.id] = i; save(); renderQuestion(); };
+    opts.appendChild(b);
+  });
+  const ex = $('explain');
+  if(q.id in answers){
+    const ok = isCorrect(q);
+    ex.className = 'explain show ' + (ok ? 'good' : 'bad');
+    ex.innerHTML = '<b>' + (ok ? '✓ Đúng rồi' : '✗ Chưa đúng — đáp án đúng là ' + 'ABCD'[q.answer_index]) + '</b><span></span>';
+    ex.querySelector('span').textContent = q.explanation;
+  } else {
+    ex.className = 'explain'; ex.innerHTML = '';
+  }
+  $('btnPrev').disabled = currentIdx === 0;
+  $('btnNext').disabled = currentIdx === currentList.length - 1;
+  const grid = $('grid'); grid.innerHTML = '';
+  currentList.forEach((item, i) => {
+    const b = document.createElement('button');
+    b.textContent = i + 1;
+    if(item.id in answers) b.classList.add(isCorrect(item) ? 'done-good' : 'done-bad');
+    if(i === currentIdx) b.classList.add('current');
+    b.onclick = () => { currentIdx = i; renderQuestion(); window.scrollTo(0,0); };
+    grid.appendChild(b);
+  });
+}
+$('btnBack').onclick = () => { $('quiz').classList.add('hidden'); $('home').classList.remove('hidden'); renderHome(); window.scrollTo(0,0); };
+$('btnPrev').onclick = () => { if(currentIdx>0){ currentIdx--; renderQuestion(); window.scrollTo(0,0);} };
+$('btnNext').onclick = () => { if(currentIdx<currentList.length-1){ currentIdx++; renderQuestion(); window.scrollTo(0,0);} };
+$('btnAll').onclick = () => startQuiz(QUESTIONS, 'Tất cả các chủ đề');
+$('btnTodo').onclick = () => startQuiz(QUESTIONS.filter(q => !(q.id in answers)), 'Câu chưa làm');
+$('btnWrong').onclick = () => startQuiz(QUESTIONS.filter(q => (q.id in answers) && !isCorrect(q)), 'Câu làm sai');
+$('btnReset').onclick = () => {
+  if(confirm('Xóa toàn bộ đáp án đã lưu và làm lại từ đầu?')){
+    answers = {}; save(); renderHome();
+  }
+};
+renderHome();
+</script>
+</body>
+</html>
